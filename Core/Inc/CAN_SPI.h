@@ -1,0 +1,46 @@
+/*
+ * CAN_SPI.h
+ *
+ *  Created on: Apr 13, 2025
+ *      Author: caoph
+ */
+
+#ifndef INC_CAN_SPI_H_
+#define INC_CAN_SPI_H_
+
+#include "main.h"
+
+typedef union {
+  struct {
+    uint8_t idType ;
+    uint32_t id ;
+    uint8_t dlc ;
+    uint8_t data0 ;
+    uint8_t data1 ;
+    uint8_t data2 ;
+    uint8_t data3 ;
+    uint8_t data4 ;
+    uint8_t data5 ;
+    uint8_t data6 ;
+    uint8_t data7 ;
+  } frame ;
+  uint8_t array [ 14 ] ;
+} uCAN_MSG ;
+
+#define dSTANDARD_CAN_MSG_ID_2_0B 1
+#define dEXTENDED_CAN_MSG_ID_2_0B 2
+
+bool CANSPI_Initialize ( void ) ;
+void  CANSPI_Sleep ( void ) ;
+uint8_t CANSPI_Transmit ( uCAN_MSG * tempCanMsg ) ;
+uint8_t CANSPI_Receive ( uCAN_MSG * tempCanMsg ) ;
+uint8_t CANSPI_messagesInBuffer ( void ) ;
+uint8_t CANSPI_isBussOff ( void ) ;
+uint8_t CANSPI_isRxErrorPassive ( void ) ;
+uint8_t CANSPI_isTxErrorPassive ( void ) ;
+
+void mcp2515_init(void);
+void mcp2515_send(uint32_t id, uint8_t *data, uint8_t len);
+uint8_t mcp2515_read(uint32_t *id, uint8_t *data);
+
+#endif /* INC_CAN_SPI_H_ */

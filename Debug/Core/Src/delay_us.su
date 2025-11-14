@@ -1,0 +1,2 @@
+../Core/Src/delay_us.c:12:6:delay_us_init	16	static
+../Core/Src/delay_us.c:16:6:delay_us	16	static
